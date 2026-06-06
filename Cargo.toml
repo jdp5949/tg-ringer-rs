@@ -1,0 +1,19 @@
+[package]
+name = "tg-ringer-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Ring/message any Telegram user from your own account (Rust). Wraps the native tg-ringer Go binary."
+license = "MIT"
+repository = "https://github.com/jdp5949/tg-ringer-rs"
+
+[[bin]]
+name = "tg-ringer"
+path = "src/main.rs"
+
+[lib]
+name = "tg_ringer"
+path = "src/lib.rs"
+
+# No MTProto deps: this wraps the prebuilt tg-ringer Go binary, so it builds
+# cleanly and is unaffected by upstream crypto-crate breakage. Download uses curl.
+[dependencies]
